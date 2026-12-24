@@ -2,6 +2,8 @@
 
 A minimal monochrome dark theme for [T3 Code](https://t3.codes) built around `#121212` and `#e3e2e2`, featuring a crystallized bottom frost cradle on the composer, slow localized snowfall above the bar, vertical project color pills, an auto-hiding flat send button, and unified 4px monochrome bars for system load, limits, and context.
 
+![Snowline theme in T3 Code with bottom frost cradle, snowfall above the composer, vertical project pills, and monochrome panels](docs/preview.jpg)
+
 ## Variants
 
 | Variant | File | Pick it for |
@@ -21,6 +23,8 @@ Both variants are single-file `.json` themes — no extra background images requ
   - **Usage (Machine load):** Compact horizontal CPU, Memory, and Disk bars with luminance grading (`<70%` silver, `70–84%` chalk white, `85%+` luminous white).
   - **Context:** Matching 4px monochrome context window bar.
   - **Limits:** Matching 4px monochrome session and weekly quota bars with minimal pace hairlines.
+
+<img src="docs/panels.png" width="320" alt="Unified monochrome CPU, Memory, Disk, Limits, and Context panels in Snowline">
 
 ## Quick Install (One-Liner)
 
