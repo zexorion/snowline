@@ -1,0 +1,37 @@
+/* Snowline — Sleek 4px monochrome Context window bar (matching Machine Load bars) */
+
+[data-thread-details-block-id="context"] [class*="minmax(3rem,1fr)"] > * > span.relative.rounded-full[class*="h-[3px]"] {
+  height: 4px !important;
+  border-radius: 999px !important;
+  background: #ffffff17 !important;
+  overflow: visible !important;
+}
+
+[data-thread-details-block-id="context"] [class*="minmax(3rem,1fr)"] > * > span.relative.rounded-full[class*="h-[3px]"]::after {
+  display: none !important;
+}
+
+[data-thread-details-block-id="context"] [class*="minmax(3rem,1fr)"] > * > span.relative.rounded-full[class*="h-[3px]"] > span.absolute.inset-y-0.left-0 {
+  max-width: 100%;
+  border-radius: 999px !important;
+  background: #d8d8d8 !important;
+  box-shadow: none !important;
+}
+
+[data-thread-details-block-id="context"] [class*="minmax(3rem,1fr)"] > * > span.relative.rounded-full[class*="h-[3px]"] > span.absolute.inset-y-0.left-0[class*="bg-warning"],
+[data-thread-details-block-id="context"] [class*="minmax(3rem,1fr)"] > * > span.relative.rounded-full[class*="h-[3px]"] > span.absolute.inset-y-0.left-0[class*="bg-error"] {
+  background: #ffffff !important;
+  box-shadow: 0 0 8px -1px #ffffff4d !important;
+}
+
+[data-thread-details-block-id="context"] [class*="minmax(3rem,1fr)"] > * > span.relative.rounded-full[class*="h-[3px]"] > span[class*="-top-[3px]"] {
+  top: -3px !important;
+  bottom: auto !important;
+  height: 10px !important;
+  width: 1.5px !important;
+  border: 0 !important;
+  background: #e3e2e2 !important;
+  border-radius: 1px !important;
+  box-shadow: 0 0 0 1px #121212cc;
+  z-index: 1;
+}

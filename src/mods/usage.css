@@ -1,0 +1,62 @@
+/* Snowline — Compact horizontal monochrome Machine Load bars (CPU / Memory / Disk) */
+
+@keyframes sl-ml-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[data-thread-details-block-id="machineLoad"] .grid {
+  animation: sl-ml-in 180ms ease-out;
+}
+
+.grid[class*="_minmax(1.5rem,1fr)_"] > * {
+  --sl-bar: #9e9e9e;
+  --sl-bar-glow: transparent;
+  --sl-val: #c8c8c8;
+}
+
+/* Medium load (70-84%): brighter chalk white */
+.grid[class*="_minmax(1.5rem,1fr)_"] > *:has(> span.relative.rounded-full[class*="h-[3px]"] > span.absolute.inset-y-0.left-0:is([style*="max(70"], [style*="max(71"], [style*="max(72"], [style*="max(73"], [style*="max(74"], [style*="max(75"], [style*="max(76"], [style*="max(77"], [style*="max(78"], [style*="max(79"], [style*="max(80"], [style*="max(81"], [style*="max(82"], [style*="max(83"], [style*="max(84"])) {
+  --sl-bar: #d8d8d8;
+  --sl-bar-glow: #ffffff22;
+  --sl-val: #e3e2e2;
+}
+
+/* High load (85-100%): luminous pure white (pure monochrome, no warning tint) */
+.grid[class*="_minmax(1.5rem,1fr)_"] > *:has(> span.relative.rounded-full[class*="h-[3px]"] > span.absolute.inset-y-0.left-0:is([style*="max(85"], [style*="max(86"], [style*="max(87"], [style*="max(88"], [style*="max(89"], [style*="max(90"], [style*="max(91"], [style*="max(92"], [style*="max(93"], [style*="max(94"], [style*="max(95"], [style*="max(96"], [style*="max(97"], [style*="max(98"], [style*="max(99"], [style*="max(100"], [class*="bg-error"])) {
+  --sl-bar: #ffffff;
+  --sl-bar-glow: #ffffff4d;
+  --sl-val: #ffffff;
+}
+
+.grid[class*="_minmax(1.5rem,1fr)_"] > * > span.relative.rounded-full[class*="h-[3px]"] {
+  height: 4px !important;
+  background: #ffffff17 !important;
+}
+
+.grid[class*="_minmax(1.5rem,1fr)_"] > * > span.relative.rounded-full[class*="h-[3px]"] > span.absolute.inset-y-0.left-0,
+.grid[class*="_minmax(1.5rem,1fr)_"] > * > span.relative.rounded-full[class*="h-[3px]"] > span.absolute.inset-y-0.left-0[class*="bg-warning"],
+.grid[class*="_minmax(1.5rem,1fr)_"] > * > span.relative.rounded-full[class*="h-[3px]"] > span.absolute.inset-y-0.left-0[class*="bg-error"] {
+  background: var(--sl-bar) !important;
+  box-shadow: 0 0 8px -1px var(--sl-bar-glow) !important;
+}
+
+.grid[class*="_minmax(1.5rem,1fr)_"] > * > span.truncate {
+  color: #8f8f8f !important;
+}
+
+.grid[class*="_minmax(1.5rem,1fr)_"] > * > span.text-end,
+.grid[class*="_minmax(1.5rem,1fr)_"] > * > span.text-end[class*="text-warning"],
+.grid[class*="_minmax(1.5rem,1fr)_"] > * > span.text-end[class*="text-error"] {
+  color: var(--sl-val) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-thread-details-block-id="machineLoad"] .grid {
+    animation: none;
+  }
+}

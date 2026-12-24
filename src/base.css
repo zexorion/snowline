@@ -1,0 +1,214 @@
+/* Snowline — Base monochrome surfaces, composer, sidebar, and project pills */
+
+html[data-theme-id] {
+  background: #121212 !important;
+  --background: transparent !important;
+  --app-chrome-background: transparent !important;
+  --sidebar-stage-fade: transparent !important;
+  --info: #d4d4d4 !important;
+  --info-foreground: #e3e2e2 !important;
+  --sl-panel: #181818;
+  --sl-glass: #181818cc;
+  --sl-glass-blur: blur(24px) saturate(1.2);
+}
+
+body,
+#root,
+[data-workspace-area="conversation"],
+[data-chat-header] {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Sidebar */
+html[data-theme-id] [data-app-sidebar] {
+  --background: transparent !important;
+  --sidebar: transparent !important;
+  --sidebar-border: transparent !important;
+  border-color: transparent !important;
+}
+[data-slot="sidebar-container"] {
+  background: #121212 !important;
+  border-color: transparent !important;
+  border-right: 1px solid #ffffff0f !important;
+}
+[data-slot="sidebar-inset"] {
+  background: #121212 !important;
+}
+[data-slot="sidebar-inner"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  backdrop-filter: none !important;
+}
+[data-app-sidebar] li[data-thread-item] + li[data-thread-item] {
+  border-top: 1px solid #ffffff0c;
+}
+[data-app-sidebar] button[data-project-folder] {
+  margin-top: 4px;
+}
+
+/* Composer */
+[data-slot="composer-host"] {
+  background: #1a1a1a !important;
+}
+[data-slot="composer-context-strip"] {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+[data-slot="composer-shell"]:has([data-composer-banner-surface])::before {
+  display: none !important;
+}
+[data-slot="composer-shell"]:has([data-composer-banner-surface]) [data-slot="composer-host"] {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+/* Popovers, dialogs, and frosted panels */
+[data-slot="menu-popup"],
+[data-slot="popover-popup"]:not([data-workspace-area]) {
+  backdrop-filter: var(--sl-glass-blur);
+}
+html[data-theme-id] :is(
+  .alert-glass,
+  .surface-glass,
+  .dialog-glass,
+  .text-background,
+  .fill-background,
+  [class*="bg-background/"],
+  .bg-background:not(main):is(.sticky, .fixed, .absolute, [class^="rounded"], [class*=" rounded"])
+) {
+  --background: var(--sl-panel) !important;
+}
+html[data-theme-id] :is(.alert-glass, .surface-glass) {
+  --glass-opacity: 56%;
+}
+html[data-theme-id] .dropdown-glass {
+  --glass-opacity: 50%;
+}
+
+[data-thread-details-card] {
+  background: var(--sl-glass) !important;
+  --diff-deletion-foreground: #ff8a8d !important;
+  backdrop-filter: var(--sl-glass-blur) !important;
+}
+[data-thread-details-card] [class*="text-error"],
+[data-thread-details-card] [class*="text-destructive"] {
+  color: #ff9a9d !important;
+}
+
+html[data-theme-id] [data-slot$="dialog-popup"],
+html[data-theme-id] [data-app-sidebar][role="dialog"],
+html[data-theme-id] [role="dialog"]:has(> * > [data-slot="sidebar-inner"], [data-slot="sidebar-content"]),
+html[data-theme-id] :has(> [data-right-panel-tabbar]) {
+  --background: var(--sl-panel) !important;
+  background: var(--sl-glass) !important;
+  backdrop-filter: var(--sl-glass-blur);
+}
+html[data-theme-id] [data-slot="sidebar"][data-mobile="true"][role="dialog"] {
+  background: #181818f5 !important;
+}
+html[data-theme-id] .dialog-backdrop {
+  background: #00000033 !important;
+}
+html[data-theme-id] :has(> [data-right-panel-tabbar]) .bg-background:is(.flex-col, [data-surface-subheader]):not(.sticky, .fixed, .absolute) {
+  background: transparent !important;
+}
+[data-app-modal] [data-settings-page-scroll] {
+  background: transparent !important;
+}
+[data-thread-terminal-drawer],
+[data-settings-page-scroll] {
+  background: var(--sl-glass) !important;
+}
+
+/* Flat solid monochrome primary actions & switches */
+.bg-message-action,
+.bg-primary,
+[data-slot="switch"][data-checked] {
+  background-image: none !important;
+  background-color: #e3e2e2 !important;
+  color: #121212 !important;
+}
+[data-slot="switch-thumb"][data-checked] {
+  background: #121212 !important;
+  box-shadow: 0 1px 2px #00000040;
+}
+.bg-message-action:hover,
+.bg-primary:hover {
+  filter: brightness(1.08);
+}
+
+/* Send button: flat solid #e3e2e2 when active, auto-hidden when composer is empty */
+[data-chat-composer-form] button.bg-message-action {
+  background-image: none !important;
+  background-color: #e3e2e2 !important;
+  color: #121212 !important;
+  box-shadow: none !important;
+  transition:
+    width 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease !important;
+}
+[data-chat-composer-form] button.bg-message-action > svg {
+  color: #121212 !important;
+}
+[data-chat-composer-form] button.bg-message-action:not(:disabled):hover {
+  background-color: #ffffff !important;
+  filter: none !important;
+  transform: scale(1.06);
+}
+[data-chat-composer-form] button.bg-message-action:not(:disabled):active {
+  transform: scale(0.95);
+}
+[data-chat-composer-form] button.bg-message-action:disabled {
+  width: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin-inline-start: -8px !important;
+  opacity: 0 !important;
+  transform: scale(0.4) !important;
+  pointer-events: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Project indicators: sleek vertical color pills replacing 2-letter monogram boxes */
+[data-slot="project-monogram"] {
+  width: 6px !important;
+  height: 14px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+[data-slot="project-monogram"] > svg {
+  width: 3px !important;
+  height: 12px !important;
+  border-radius: 999px !important;
+  background-color: currentColor !important;
+  opacity: 0.78;
+  filter: saturate(0.72);
+  transition: opacity 150ms ease, filter 150ms ease;
+}
+[data-slot="project-monogram"] > svg > text {
+  display: none !important;
+}
+:is(button, li, a):hover [data-slot="project-monogram"] > svg {
+  opacity: 1;
+  filter: saturate(0.95);
+}
+
+/* Readability tweaks */
+.chat-markdown-codeblock span[style*="#636363"],
+.chat-markdown-codeblock span[style*="#737373"] {
+  color: #8c9396 !important;
+}
+[data-timeline-row-kind] [class~="text-[#d97757]"] {
+  color: #f0a98f !important;
+}
+[data-timeline-row-kind] .opacity-70:has([class~="text-[#d97757]"]) {
+  opacity: 1 !important;
+}
