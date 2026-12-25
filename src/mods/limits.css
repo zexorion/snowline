@@ -10,6 +10,12 @@ button.bg-muted.rounded-md.h-5,
   opacity: 0.9 !important;
 }
 
+/* Softer dark label text on the light monochrome quota bar */
+button.bg-muted.rounded-md.h-5 > span:not([class*="bg-"]),
+button.bg-muted.rounded-md.h-5 > div > span:not([class*="bg-"]) {
+  color: #404040 !important;
+}
+
 .absolute.inset-y-1\.5.left-0.rounded-full {
   background-color: #d4d4d4 !important;
 }
